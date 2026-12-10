@@ -1,0 +1,21 @@
+{
+  "name": "talentflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TalentFlow AI Recruitment dashboard — single folder, served by node server.js (dashboard + email API on one port).",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.8",
+    "nodemailer": "^6.9.14",
+    "nodemon": "^3.1.14"
+  }
+}

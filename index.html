@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentFlow — AI Recruitment Dashboard</title>
+  <meta name="description" content="AI-powered resume screening dashboard — browser-native PDF parsing and skill matching." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ Header ============ -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>TalentFlow</h1>
+        <p>AI-powered resume screening</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <button type="button" class="header-nav" id="navHome">Home</button>
+      <button type="button" class="header-nav nav-highlight" id="navOpenings">Job Openings</button>
+      <span class="badge-soft">Phase 4 · Podium &amp; Email</span>
+    </div>
+  </header>
+
+  <!-- ============ View: Landing ============ -->
+  <section class="page view landing" id="viewHome">
+    <div class="hero">
+      <span class="hero-eyebrow">AI-powered recruitment</span>
+      <h2 class="hero-title">Resumes in.<br /><span class="hero-accent">Shortlists out.</span></h2>
+      <p class="hero-sub">
+        TalentFlow reads every resume, scores it against the skills the role actually needs and puts
+        the top three in front of you — in seconds, with no setup and no resume ever leaving your device.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-primary btn-hero" id="heroOpenings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          Browse Job Openings
+        </button>
+        <button type="button" class="btn-ghost btn-hero" id="heroHow">See how it works</button>
+      </div>
+
+      <p class="hero-note">No sign-up · No upload to a server · Works entirely in your browser</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>100%</strong><span>in-browser PDF parsing</span></div>
+        <div class="hero-stat"><strong>50%</strong><span>auto shortlist threshold</span></div>
+        <div class="hero-stat"><strong>Top 3</strong><span>picked onto the podium</span></div>
+        <div class="hero-stat"><strong>86</strong><span>skills in the mock-test bank</span></div>
+      </div>
+    </div>
+
+    <section class="landing-section">
+      <h3 class="landing-title">Everything you can do here</h3>
+      <p class="landing-sub">From a pile of PDFs to a confident shortlist — all in one place.</p>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+            </svg>
+          </span>
+          <h4>Browse open roles</h4>
+          <p>Read the full job description, stipend, location and the exact skills we screen for.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+            </svg>
+          </span>
+          <h4>Upload &amp; parse resumes</h4>
+          <p>Drop in PDFs and the text is extracted right here — nothing is ever sent to a server.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </span>
+          <h4>Score in seconds</h4>
+          <p>Every resume is matched against the role's skills and scored out of 100 the moment it lands.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.5 12.9L17 22l-5-3-5 3 1.5-9.1" />
+            </svg>
+          </span>
+          <h4>Meet the top three</h4>
+          <p>The strongest matches are lifted onto a podium, so you always know who to call first.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+          </span>
+          <h4>Send the email</h4>
+          <p>Shortlist or reject a candidate with a pre-drafted email, delivered straight from the dashboard.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </span>
+          <h4>Prepare with mock tests</h4>
+          <p>Take a skill-matched MCQ test for any role and review every answer with a short explanation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="howItWorks">
+      <h3 class="landing-title">Three steps, one shortlist</h3>
+      <p class="landing-sub">No training, no configuration, no waiting on a pipeline to finish.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h4>Pick a role</h4>
+          <p>Choose an opening and the screening dashboard fills in its title and required skills instantly.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h4>Drop your resumes</h4>
+          <p>Drag in a whole batch of PDFs. Each one is parsed and scored as it arrives.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h4>Review and reach out</h4>
+          <p>Scan the ranked list, see who made the podium, and send the email in a click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-cta">
+      <h3>Your next hire is already in the pile.</h3>
+      <p>Open the roles we're hiring for and let TalentFlow do the reading.</p>
+      <button type="button" class="btn-primary btn-hero" id="ctaOpenings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="M12 5l7 7-7 7" />
+        </svg>
+        Browse Job Openings
+      </button>
+    </section>
+  </section>
+
+  <!-- ============ View: Job openings ============ -->
+  <section class="page view" id="viewOpenings">
+    <div class="page-head">
+      <div>
+        <h2 class="page-title">Open Roles</h2>
+        <p class="page-sub">Pick a role to read the full job description and the skills we screen for.</p>
+      </div>
+      <button type="button" class="btn-primary" id="jobAdd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        </svg>
+        Add opening
+      </button>
+    </div>
+    <div class="domain-filter" id="domainFilter" role="group" aria-label="Filter openings by domain"></div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </section>
+
+  <!-- ============ View: Job description ============ -->
+  <section class="page view hidden" id="viewJob">
+    <button type="button" class="back-link" id="jobBack">&larr; All openings</button>
+    <div id="jobDetail"></div>
+  </section>
+
+  <!-- ============ View: Apply / screening dashboard ============ -->
+  <main class="layout view hidden" id="viewDashboard">
+    <!-- ---------- Sidebar: setup ---------- -->
+    <aside class="sidebar">
+      <div class="dash-nav">
+        <button type="button" class="back-link" id="dashBack">&larr; All openings</button>
+        <span class="screening-label" id="dashJobLabel"></span>
+      </div>
+      <!-- Uploader details -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Your Details</h2>
+        </div>
+        <label class="field">
+          <span class="field-label">Full name</span>
+          <input id="userName" type="text" placeholder="e.g. Jane Doe" />
+        </label>
+        <label class="field">
+          <span class="field-label">Email address</span>
+          <input id="userEmail" type="email" placeholder="you@example.com" />
+          <span class="field-hint">Used for the resumes you upload.</span>
+        </label>
+      </section>
+
+      <!-- Target job -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Target Job</h2>
+        </div>
+        <label class="field">
+          <span class="field-label">Job title</span>
+          <input id="jobTitle" type="text" placeholder="e.g. Machine Learning Engineer" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Required skills</span>
+          <div class="chip-input" id="skillBox">
+            <input id="skillInput" type="text" placeholder="Type a skill and press Enter" />
+          </div>
+          <span class="field-hint">Press <kbd>Enter</kbd> or <kbd>,</kbd> to add a skill</span>
+        </label>
+
+        <div class="suggested">
+          <button type="button" class="suggested-toggle" id="suggestedToggle"
+                  aria-expanded="false" aria-controls="suggestedSkills">
+            <span class="suggested-label">Quick add skills</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div class="suggested-list hidden" id="suggestedSkills"></div>
+        </div>
+
+        <p class="threshold-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <path d="M22 4L12 14.01l-3-3" />
+          </svg>
+          Candidates scoring <strong>≥ 50%</strong> are shortlisted automatically.
+        </p>
+      </section>
+
+      <!-- Upload -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Upload Resumes</h2>
+          <span class="count-chip" id="queueCount">0 files</span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button"
+             aria-label="Upload resume PDFs">
+          <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="M17 8l-5-5-5 5" />
+            <path d="M12 3v12" />
+          </svg>
+          <p class="dropzone-title">Drag &amp; drop resume PDFs</p>
+          <p class="dropzone-sub">or <span class="link">browse files</span> · PDF only</p>
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden />
+        </div>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Resumes are parsed locally in your browser — nothing is uploaded.
+        </p>
+
+        <ul class="queue-list" id="queueList"></ul>
+      </section>
+    </aside>
+
+    <!-- ---------- Main: pipeline ---------- -->
+    <section class="content">
+      <!-- Semantic engine status (BERT layer) -->
+      <section class="engine-card" id="engineCard">
+        <div class="engine-left">
+          <span class="engine-dot" aria-hidden="true"></span>
+          <div>
+            <p class="engine-title">
+              BERT semantic engine
+              <span class="engine-tag" id="engineModel">loading…</span>
+            </p>
+            <p class="engine-sub">
+              Resumes are scored on context, not just exact keywords — a candidate who
+              mentions solving DSA problems is credited with Problem Solving even if the
+              phrase never appears. Switch the pipeline below between the keyword and
+              BERT views to see the difference.
+            </p>
+          </div>
+        </div>
+        <div class="engine-stats">
+          <div class="engine-stat">
+            <span class="engine-stat-label">Keyword-only</span>
+            <strong class="engine-stat-value" id="engineKeywordAvg">—</strong>
+          </div>
+          <div class="engine-stat">
+            <span class="engine-stat-label">BERT semantic</span>
+            <strong class="engine-stat-value engine-accent" id="engineSemanticAvg">—</strong>
+          </div>
+          <div class="engine-stat">
+            <span class="engine-stat-label">Skills recovered</span>
+            <strong class="engine-stat-value" id="engineRecovered">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <div class="stats">
+        <article class="stat">
+          <span class="stat-label">Total Candidates</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+        </article>
+        <article class="stat stat-shortlist">
+          <span class="stat-label">Shortlisted</span>
+          <strong class="stat-value" id="statShortlisted">0</strong>
+        </article>
+        <article class="stat stat-pending">
+          <span class="stat-label">Pending Review</span>
+          <strong class="stat-value" id="statPending">0</strong>
+        </article>
+        <article class="stat stat-rejected">
+          <span class="stat-label">Rejected</span>
+          <strong class="stat-value" id="statRejected">0</strong>
+        </article>
+      </div>
+
+      <!-- Top Candidates Podium -->
+      <section class="card podium-card hidden" id="podiumCard">
+        <div class="card-head">
+          <h2>Top Candidates</h2>
+          <span class="badge-soft">Top 3 by match score</span>
+        </div>
+        <div class="podium" id="podium"></div>
+      </section>
+
+      <!-- Pipeline -->
+      <section class="card pipeline">
+        <div class="card-head pipeline-head">
+          <h2>Live Candidate Pipeline</h2>
+          <span class="badge-soft" id="pipelineCount">0 candidates</span>
+        </div>
+
+        <!-- Matching-engine switch: generic keyword baseline vs the BERT layer -->
+        <div class="match-switch" id="matchSwitch" role="group" aria-label="Matching engine">
+          <span class="match-switch-label">Matching engine</span>
+          <div class="match-switch-btns">
+            <button type="button" class="match-btn" data-mode="keyword" aria-pressed="false">
+              Keyword only
+            </button>
+            <button type="button" class="match-btn is-active" data-mode="semantic" aria-pressed="true">
+              BERT semantic
+            </button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 10h18" />
+            <path d="M9 14h6" />
+          </svg>
+          <p class="empty-title">No candidates yet</p>
+          <p class="empty-sub">Upload resume PDFs to extract and match skills.</p>
+        </div>
+
+        <ul class="pipeline-list" id="pipelineList"></ul>
+      </section>
+    </section>
+  </main>
+
+  <!-- ============ Email draft modal ============ -->
+  <dialog id="emailDialog" class="modal" aria-labelledby="emailDialogTitle">
+    <div class="modal-head">
+      <h3 id="emailDialogTitle">Email Draft</h3>
+      <button type="button" class="modal-close" id="emailClose" aria-label="Close">&times;</button>
+    </div>
+
+    <label class="field">
+      <span class="field-label">To</span>
+      <input id="emailTo" type="email" placeholder="candidate@example.com" />
+      <span class="field-hint">No address in the resume? Type the candidate's email here.</span>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Subject</span>
+      <input id="emailSubject" type="text" />
+    </label>
+
+    <label class="field">
+      <span class="field-label">Message</span>
+      <textarea id="emailBody" rows="10"></textarea>
+    </label>
+
+    <div class="modal-actions">
+      <span class="modal-status" id="emailStatus" role="status"></span>
+      <button type="button" class="btn-ghost" id="emailCancel">Cancel</button>
+      <button type="button" class="btn-ghost" id="emailMailto">Open in Mail App</button>
+      <button type="button" class="btn-primary" id="emailSend">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13" />
+          <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+        Send Email
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ============ Job opening form (create / edit) ============ -->
+  <dialog id="jobDialog" class="modal modal-wide" aria-labelledby="jobDialogTitle">
+    <div class="modal-head">
+      <h3 id="jobDialogTitle">Add job opening</h3>
+      <button type="button" class="modal-close" id="jobClose" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="job-form">
+      <label class="field">
+        <span class="field-label">Job title *</span>
+        <input id="jfTitle" type="text" placeholder="e.g. Backend Engineer Intern" />
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Team</span>
+          <input id="jfTeam" type="text" placeholder="e.g. Core Platform" />
+        </label>
+        <label class="field">
+          <span class="field-label">Location</span>
+          <input id="jfLocation" type="text" placeholder="e.g. Bengaluru, India" />
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Type</span>
+          <select id="jfType">
+            <option>Internship</option>
+            <option>Full-time</option>
+            <option>Contract</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Mode</span>
+          <select id="jfMode">
+            <option>Hybrid</option>
+            <option>Remote</option>
+            <option>On-site</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Domain</span>
+          <select id="jfDomain"></select>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Stipend / CTC</span>
+          <input id="jfStipend" type="text" placeholder="₹25,000 / month" />
+        </label>
+        <label class="field">
+          <span class="field-label">Duration</span>
+          <input id="jfDuration" type="text" placeholder="6 months" />
+        </label>
+        <label class="field">
+          <span class="field-label">Experience</span>
+          <input id="jfExperience" type="text" placeholder="0–1 years" />
+        </label>
+        <label class="field field-narrow">
+          <span class="field-label">Openings</span>
+          <input id="jfOpenings" type="number" min="1" step="1" value="1" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Summary</span>
+        <textarea id="jfSummary" rows="2" placeholder="One line about the role."></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label">What you'll do</span>
+        <textarea id="jfResponsibilities" rows="4" placeholder="Build responsive UI components in React."></textarea>
+        <span class="field-hint">One item per line.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">What we're looking for</span>
+        <textarea id="jfRequirements" rows="4" placeholder="Strong fundamentals in JavaScript."></textarea>
+        <span class="field-hint">One item per line.</span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Skills screened for *</span>
+        <input id="jfSkills" type="text" placeholder="JavaScript, React, Node.js" />
+        <span class="field-hint">Comma-separated — these are matched against uploaded resumes.</span>
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <span class="modal-status" id="jobStatus" role="status"></span>
+      <button type="button" class="btn-ghost" id="jobCancel">Cancel</button>
+      <button type="button" class="btn-primary" id="jobSave">Create opening</button>
+    </div>
+  </dialog>
+
+  <!-- ============ Mock test (MCQ online assessment) ============ -->
+  <dialog id="mockDialog" class="modal modal-wide" aria-labelledby="mockTitle">
+    <div class="modal-head">
+      <h3 id="mockTitle">Mock test</h3>
+      <button type="button" class="modal-close" id="mockClose" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="mock-meta" id="mockMeta"></div>
+    <div class="mock-progress"><span id="mockProgressBar"></span></div>
+
+    <div class="mock-body" id="mockBody"></div>
+
+    <div class="modal-actions">
+      <span class="modal-status" id="mockStatus" role="status"></span>
+      <button type="button" class="btn-ghost" id="mockPrev">Previous</button>
+      <button type="button" class="btn-ghost" id="mockNext">Next</button>
+      <button type="button" class="btn-primary" id="mockSubmit">Submit test</button>
+      <button type="button" class="btn-primary" id="mockReview">Review answers</button>
+      <button type="button" class="btn-ghost" id="mockBackToResult">Back to result</button>
+      <button type="button" class="btn-ghost" id="mockRetake">Retake test</button>
+    </div>
+  </dialog>
+
+  <!-- ============ Semantic analysis (BERT layer) ============ -->
+  <dialog id="semanticDialog" class="modal modal-wide" aria-labelledby="semanticTitle">
+    <div class="modal-head">
+      <h3 id="semanticTitle">Semantic analysis</h3>
+      <button type="button" class="modal-close" id="semanticClose" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="semantic-summary" id="semanticSummary"></div>
+    <div class="semantic-body" id="semanticBody"></div>
+
+    <div class="modal-actions">
+      <span class="modal-status" id="semanticStatus" role="status"></span>
+      <button type="button" class="btn-ghost" id="semanticCloseBtn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- pdf.js (Web Worker) → Phase 2 parser → app -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="pdf-parser.js"></script>
+  <script src="jobs.js"></script>
+  <script src="mock-tests.js"></script>
+  <script src="bert-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

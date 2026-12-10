@@ -1,0 +1,24 @@
+# Netlify config — deploy the repository root as-is.
+#   publish  = "."            -> index.html, styles.css, app.js, pdf-parser.js
+#   functions                -> netlify/functions/send-email.js
+#   redirect                 -> makes the function reachable at /api/send-email
+# Remember to add SMTP_HOST, SMTP_USER, SMTP_PASS, MAIL_FROM in
+# Site settings -> Environment variables.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
